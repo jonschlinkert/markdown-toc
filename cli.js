@@ -4,7 +4,7 @@ var fs = require('fs');
 var toc = require('./index.js');
 var utils = require('./lib/utils');
 var args = utils.minimist(process.argv.slice(2), {
-  boolean: ['i', 'json', 'firsth1', 'stripHeadingTags'],
+  boolean: ['i', 'json', 'firsth1', 'stripHeadingTags', 'version'],
   string: ['append', 'bullets', 'indent'],
   default: {
     firsth1: true,
@@ -12,12 +12,19 @@ var args = utils.minimist(process.argv.slice(2), {
   }
 });
 
+if (args.version) {
+  fs.writeSync(1, require('./package.json').version + '\n');
+  process.exit(0);
+}
+
 if (args._.length !== 1) {
   console.error([
     'Usage: markdown-toc [options] <input> ',
     '',
     '  input:        The Markdown file to parse for table of contents,',
     '                or "-" to read from stdin.',
+    '',
+    '  --version:    Print the installed version and exit',
     '',
     '  -i:           Edit the <input> file directly, injecting the TOC at <!-- toc -->',
     '                (Without this flag, the default is to print the TOC to stdout.)',
